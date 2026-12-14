@@ -100,6 +100,9 @@ const test1 = new Test("DiskSortedHashTable", async function integration1() {
   assert.equal(await ht1024.get("maroon"), "#800000")
   assert.equal(await ht1024.get("yellow"), "#FFFF00")
 
+  assert.deepEqual(await ht1024.getEntry("maroon"), ["maroon", "#800000", 1])
+  assert.deepEqual(await ht1024.getEntry("yellow"), ["yellow", "#FFFF00", 2])
+
   await ht1024.set("black", "#000", 4)
 
   assert.equal(ht1024.count(), 3)
@@ -726,6 +729,13 @@ const test2_0 = new Test("DiskSortedHashTable", async function integration2_0() 
   await ht1024.set("black-2", "#000-2", "b", 4)
   await ht1024.set("yellow-2", "#FFFF00-2", "b", 2)
   await ht1024.set("maroon-2", "#800000-2", "b", 1)
+
+  assert.deepEqual(await ht1024.getEntry("black"), ["black", "#000", "a", 4])
+  assert.deepEqual(await ht1024.getEntry("yellow"), ["yellow", "#FFFF00", "a", 2])
+  assert.deepEqual(await ht1024.getEntry("maroon"), ["maroon", "#800000", "a", 1])
+  assert.deepEqual(await ht1024.getEntry("black-2"), ["black-2", "#000-2", "b", 4])
+  assert.deepEqual(await ht1024.getEntry("yellow-2"), ["yellow-2", "#FFFF00-2", "b", 2])
+  assert.deepEqual(await ht1024.getEntry("maroon-2"), ["maroon-2", "#800000-2", "b", 1])
 
   {
     const forwardValues = []

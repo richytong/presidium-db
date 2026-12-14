@@ -4432,8 +4432,8 @@ class DiskSortedHashTable {
     await this._set(key, value, sortValues)
   }
 
-  // _get(key string, valueType "string"|"binary")
-  async _get(key, valueType) {
+  // _get(key string, valueType "string"|"binary", entry boolean)
+  async _get(key, valueType, entry = false) {
     let index = this._hash1(key)
     const startIndex = index
     const stepSize = this._hash2(key)
@@ -4457,6 +4457,12 @@ class DiskSortedHashTable {
     }
 
     if (currentItem.statusMarker == OCCUPIED) {
+      if (entry) {
+        const item = await this._getItem(index, valueType)
+        return Array.isArray(item.sortValue)
+          ? [item.key, item.value, ...item.sortValue]
+          : [item.key, item.value, item.sortValue]
+      }
       const valueBuffer = await this._readBinaryValue(
         index,
         currentItem.keyByteLength,
@@ -4479,6 +4485,20 @@ class DiskSortedHashTable {
    */
   async get(key) {
     return this._get(key, "string")
+  }
+
+  /**
+   * @name getEntry
+   *
+   * @docs
+   * ```coffeescript [specscript]
+   * getEntry(key string) -> Promise<[key string, value string, sortValue string|number]>
+   *
+   * getEntry(key string) -> Promise<[key string, value string, ...sortValue Array<string|number>]>
+   * ```
+   */
+  async getEntry(key) {
+    return this._get(key, "string", true)
   }
 
   /**
