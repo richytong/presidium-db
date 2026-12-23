@@ -18,7 +18,7 @@ npm i presidium-db
 
 with [bun](https://bun.com/):
 ```bash
-npm i bun
+bun i presidium-db
 ```
 
 require Presidium DB in [CommonJS](https://nodejs.org/docs/latest/api/modules.html#modules-commonjs-modules):
