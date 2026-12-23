@@ -16,6 +16,11 @@ with [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm):
 npm i presidium-db
 ```
 
+with [bun](https://bun.com/):
+```bash
+npm i bun
+```
+
 require Presidium DB in [CommonJS](https://nodejs.org/docs/latest/api/modules.html#modules-commonjs-modules):
 ```javascript
 const DiskHashTable = require('presidium-db/DiskHashTable')
